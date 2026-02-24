@@ -1,0 +1,38 @@
+services:
+  rag:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: enterprise-rag
+    ports:
+      - "8000:8000"
+    environment:
+      # DeepSeek API Key（必须配置）
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_CHAT_MODEL=${OPENAI_CHAT_MODEL:-deepseek-chat}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-https://api.deepseek.com/v1}
+
+      # 向量库：chroma 或 milvus
+      - VECTORSTORE_TYPE=${VECTORSTORE_TYPE:-milvus}
+
+      # Milvus 配置（连接你现有的 milvus-standalone）
+      # Windows / Docker Desktop 推荐用 host.docker.internal
+      - MILVUS_HOST=${MILVUS_HOST:-host.docker.internal}
+      - MILVUS_PORT=${MILVUS_PORT:-19530}
+      - MILVUS_DB_NAME=${MILVUS_DB_NAME:-default}
+      - MILVUS_COLLECTION=${MILVUS_COLLECTION:-rag_documents}
+
+      # Embedding
+      - EMBEDDING_DEVICE=${EMBEDDING_DEVICE:-cpu}
+      - EMBEDDING_MODEL_PATH=${EMBEDDING_MODEL_PATH:-/app/models/bge-small-zh-v1.5}
+
+      # Auth
+      - AUTH_MODE=${AUTH_MODE:-jwt}
+      - JWT_SECRET=${JWT_SECRET:-dev_jwt_secret_change_me}
+
+    volumes:
+      - ./models:/app/models
+      - ./chroma_db:/app/chroma_db
+      - ./metadata_db:/app/metadata_db
+      - ./chat_history:/app/chat_history
+      - ./demo_docs:/app/demo_docs

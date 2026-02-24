@@ -1,0 +1,16 @@
+.env 
+*.pyc 
+__pycache__/ 
+chroma_db*/ 
+metadata_db/ 
+models/ 
+data/railway_standards/*.pdf 
+output/ 
+*.log
+dify_env.txt 
+.env 
+*.log 
+__pycache__/ 
+models/ 
+chroma_db*/ 
+data/railway_standards/*.pdf

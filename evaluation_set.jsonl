@@ -1,0 +1,15 @@
+{"question": "入职满5年的员工有多少天年假？", "expected_sources": ["demo_docs/人事制度_年假政策.txt"], "notes": "基础信息查询"}
+{"question": "年假没用完怎么办？", "expected_sources": ["demo_docs/人事制度_年假政策.txt"], "notes": "规则查询"}
+{"question": "请3天年假需要谁审批？", "expected_sources": ["demo_docs/人事制度_年假政策.txt"], "notes": "流程查询"}
+{"question": "报销最晚什么时候提交？", "expected_sources": ["demo_docs/财务制度_报销流程.txt"], "notes": "时间限制查询"}
+{"question": "餐补超标了能报销吗？", "expected_sources": ["demo_docs/财务制度_报销流程.txt"], "notes": "边界条件查询"}
+{"question": "代码合并需要满足什么条件？", "expected_sources": ["demo_docs/研发规范_代码评审.txt"], "user_roles": ["rd_user"], "notes": "研发规范查询（需要rd_user角色）"}
+{"question": "代码评审需要关注哪些安全问题？", "expected_sources": ["demo_docs/研发规范_代码评审.txt", "demo_docs/安全规范_敏感信息处理.txt"], "user_roles": ["rd_user"], "notes": "跨文档查询（研发+安全）"}
+{"question": "日志里可以打印 API Key 吗？", "expected_sources": ["demo_docs/安全规范_敏感信息处理.txt"], "user_roles": ["rd_user", "security_user"], "notes": "安全规范查询（需要rd_user或security_user角色）"}
+{"question": "外包人员的账号有效期是多久？", "expected_sources": ["demo_docs/IT制度_账号与权限.txt"], "notes": "IT制度查询"}
+{"question": "员工离职账号怎么处理？", "expected_sources": ["demo_docs/IT制度_账号与权限.txt"], "notes": "IT制度查询"}
+{"question": "代码合并需要满足什么条件？", "expected_sources": [], "user_roles": ["employee"], "notes": "权限测试：普通员工无权访问研发规范"}
+{"question": "年假政策是什么？", "expected_sources": ["demo_docs/人事制度_年假政策.txt"], "department": "HR", "notes": "部门测试：指定HR部门"}
+{"question": "年假政策是什么？", "expected_sources": [], "department": "RD", "notes": "部门测试：指定RD部门，应无法查到HR文档"}
+{"question": "最新的安全规范是什么？", "expected_sources": ["demo_docs/安全规范_敏感信息处理.txt"], "user_roles": ["security_user"], "freshness_weight": 0.8, "notes": "新鲜度测试：安全规范是最新更新的文档之一"}
+{"question": "公司有什么制度？", "expected_sources": ["demo_docs/人事制度_年假政策.txt", "demo_docs/财务制度_报销流程.txt", "demo_docs/IT制度_账号与权限.txt"], "notes": "开放性问题，应召回多个制度文档"}
